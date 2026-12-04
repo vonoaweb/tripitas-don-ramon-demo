@@ -2,384 +2,542 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Tripitas Don Ramón · muestra de página</title>
+<meta name="theme-color" content="#120f0d">
+<title>Tripitas Don Ramón · desde 1970 · muestra de página</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/noche.jpg">
 <style>
-/* El pizarrón de la taquería es la página: plumón negro para los nombres,
-   verde para los precios y rojo para los títulos, sobre el azulejo blanco de la pared. */
+/* Tripitas Don Ramón — muestra de Vonoa Web.
+   Tres colores: carbón (la noche en Mezquitán), crema (el azulejo) y rojo (la salsa). */
 :root{
-  --negro:#1d1d1f; --verde:#13876a; --rojo:#d3263a;
-  --pizarron:#f6f6f1; --azulejo:#fbfbf8; --junta:#dcdcd4;
-  --marca:'Permanent Marker',cursive; --mano:'Patrick Hand',cursive; --texto:'Figtree',system-ui,sans-serif;
+  --carbon:#120f0d; --crema:#f1e9dd; --rojo:#c8281e;
+  --display:'Anton',Impact,sans-serif; --serif:'Instrument Serif',Georgia,serif; --texto:'Inter Tight',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:var(--texto);color:var(--negro);min-height:100vh;padding-bottom:110px;
-  background:var(--azulejo);
-  background-image:linear-gradient(var(--junta) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--junta) 1.5px,transparent 1.5px);
-  background-size:72px 72px;background-position:-1px -1px;
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--carbon);color:var(--crema);font-family:var(--texto);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+/* grano de película sobre todo */
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grano 1s steps(6) infinite}
+@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.etiqueta{font-family:var(--texto);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* ---------- aviso + encabezado ---------- */
+.aviso{position:relative;z-index:60;background:#000;color:#bdb3a6;font-size:11.5px;text-align:center;padding:6px 14px;letter-spacing:.02em}
+.aviso b{color:var(--crema);font-weight:600}
+header{position:fixed;left:0;right:0;top:28px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);transition:background .35s,top .35s,backdrop-filter .35s}
+header.solido{top:0;background:rgba(18,15,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.marca{font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;line-height:1}
+.marca i{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--rojo);font-size:1.05em;margin-left:2px}
+nav{display:flex;align-items:center;gap:22px}
+nav a.ir{font-size:14px;text-decoration:none;opacity:.85}
+nav a.ir:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;min-height:46px;transition:transform .2s,background .2s}
+.pill:active{transform:scale(.97)}
+.pill.rojo{background:var(--rojo);color:#fff}
+.pill.rojo:hover{background:#d93226}
+.pill.linea{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px rgba(241,233,221,.45)}
+.pill.linea:hover{box-shadow:inset 0 0 0 1px var(--crema)}
+.pill .n{display:none;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--rojo);font-size:13px;place-items:center;padding:0 6px}
+.pill .n.si{display:inline-grid}
+@media (max-width:640px){nav a.ir{display:none}}
+
+/* ---------- portada ---------- */
+.portada{position:relative;height:calc(100svh - var(--aviso,48px));min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.portada .foto{position:absolute;inset:0}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 60%}
+.portada::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,15,13,.55) 0%,rgba(18,15,13,.05) 30%,rgba(18,15,13,.35) 60%,rgba(18,15,13,.96) 100%)}
+.portada .in{position:relative;z-index:2;padding:0 var(--pad) 28px}
+.portada .etiqueta{opacity:.85;margin-bottom:14px}
+.gigante{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.82;letter-spacing:-.01em;font-size:clamp(84px,24.5vw,360px);margin-left:-.04em}
+.gigante .l{display:inline-block;overflow:hidden;vertical-align:top}
+.gigante .l span{display:inline-block}
+.portada .desde{font-family:var(--serif);font-style:italic;font-size:clamp(34px,8vw,96px);line-height:1;margin-top:-.08em;color:var(--crema)}
+.portada .desde em{color:var(--rojo);font-style:italic}
+.base{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px var(--pad) 22px;border-top:1px solid rgba(241,233,221,.18);font-size:13.5px}
+.base div:nth-child(2){text-align:center}
+.base div:last-child{text-align:right}
+.base b{font-weight:600}
+@media (max-width:640px){.base{grid-template-columns:1fr auto}.base div:nth-child(2),.base .lg{display:none}}
+
+/* ---------- cinta ---------- */
+.cinta{background:var(--rojo);color:var(--crema);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(0,0,0,.2)}
+.cinta .rueda{display:inline-flex;gap:28px;font-family:var(--display);font-size:clamp(26px,4.4vw,52px);text-transform:uppercase;line-height:1;animation:rueda 28s linear infinite;padding-right:28px}
+.cinta .rueda span{display:inline-flex;align-items:center;gap:28px}
+.cinta .rueda span::after{content:"✳";font-family:var(--texto);font-size:.55em}
+@keyframes rueda{to{transform:translateX(-50%)}}
+
+/* ---------- manifiesto ---------- */
+.claro-sec{background:var(--crema);color:var(--carbon)}
+.manifiesto{padding:clamp(80px,14vw,180px) var(--pad)}
+.manifiesto .etiqueta{color:var(--rojo);margin-bottom:28px}
+.manifiesto p.grande{font-family:var(--serif);font-size:clamp(34px,6.2vw,92px);line-height:1.02;letter-spacing:-.01em;max-width:16ch}
+.manifiesto p.grande em{color:var(--rojo)}
+.manifiesto .w{display:inline-block}
+
+/* ---------- el debate ---------- */
+.debate{padding:0 var(--pad) clamp(80px,12vw,160px)}
+.debate h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,9vw,140px);line-height:.9;margin-bottom:clamp(28px,5vw,56px)}
+.debate h2 .serif{text-transform:none;color:var(--rojo);font-size:.9em}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+@media (max-width:760px){.dos{grid-template-columns:1fr}}
+.carta-foto{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#2a2420;color:var(--crema);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;cursor:pointer;border:0;text-align:left;isolation:isolate}
+.carta-foto img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.carta-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(18,15,13,.88))}
+.carta-foto:hover img{transform:scale(1.04)}
+.carta-foto .num{position:absolute;top:18px;left:22px;font-family:var(--serif);font-style:italic;font-size:22px}
+.carta-foto h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.9}
+.carta-foto p{max-width:34ch;opacity:.88;margin:10px 0 16px;font-size:15.5px}
+.carta-foto .pie-c{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(241,233,221,.3);padding-top:14px;font-size:14px}
+.carta-foto .pie-c b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px}
+
+/* ---------- la carta ---------- */
+.carta{padding:clamp(80px,12vw,160px) var(--pad)}
+.carta-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,60px)}
+.carta-top h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,13vw,200px);line-height:.85}
+.carta-top h2 .serif{text-transform:none;color:var(--rojo)}
+.carta-top p{max-width:32ch;font-size:14px;opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-size:14.5px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px rgba(241,233,221,.3)}
+.tab[aria-selected="true"]{background:var(--crema);color:var(--carbon);box-shadow:none}
+.lista{border-top:1px solid rgba(241,233,221,.18)}
+.plato{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(18px,2.6vw,28px) 0;border-bottom:1px solid rgba(241,233,221,.18);cursor:pointer;position:relative}
+.plato::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--rojo);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.plato:hover::before,.plato:focus-visible::before{width:100%}
+.plato:focus-visible{outline:none}
+.plato .idx{font-family:var(--serif);font-style:italic;font-size:18px;opacity:.55;width:2.2ch}
+.plato h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,5.4vw,68px);line-height:.95;transition:color .3s}
+.plato:hover h3{color:#fff}
+.plato .precios{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px;opacity:.75}
+.plato .precios b{font-weight:600;opacity:1}
+.mas{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:transparent;box-shadow:inset 0 0 0 1px rgba(241,233,221,.4);font-size:24px;cursor:pointer;transition:background .25s,box-shadow .25s,transform .25s}
+.plato:hover .mas{background:var(--rojo);box-shadow:none}
+.plato.lleva .mas{background:var(--rojo);box-shadow:none;font-size:17px;font-weight:600}
+.nota-carta{margin-top:22px;font-size:13.5px;opacity:.6;max-width:60ch}
+
+/* ---------- cifras ---------- */
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(18,15,13,.15)}
+.cifra{padding:clamp(36px,6vw,80px) var(--pad);border-right:1px solid rgba(18,15,13,.15)}
+.cifra:last-child{border-right:0}
+.cifra b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(52px,9vw,140px);line-height:.9;color:var(--carbon)}
+.cifra span{display:block;margin-top:12px;font-size:14px;opacity:.7}
+@media (max-width:760px){.cifras{grid-template-columns:1fr}.cifra{border-right:0;border-bottom:1px solid rgba(18,15,13,.15)}}
+
+/* ---------- fotos que flotan ---------- */
+.galeria{position:relative;padding:clamp(80px,12vw,160px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.galeria figure{overflow:hidden;border-radius:4px}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.galeria .g1{grid-column:1/6;aspect-ratio:3/4;margin-top:12vw}
+.galeria .g2{grid-column:6/13;aspect-ratio:4/3}
+.galeria .g3{grid-column:7/12;aspect-ratio:1/1;margin-top:-6vw}
+.galeria figcaption{font-size:12.5px;opacity:.55;margin-top:8px}
+.galeria .frase{grid-column:1/7;align-self:center;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.2vw,60px);line-height:1.05}
+.galeria .frase small{display:block;font-family:var(--texto);font-style:normal;font-size:13px;opacity:.6;margin-top:16px}
+@media (max-width:760px){
+  .galeria{grid-template-columns:1fr}
+  .galeria .g1,.galeria .g2,.galeria .g3,.galeria .frase{grid-column:1/-1;margin-top:0}
+  .galeria .g1{aspect-ratio:4/5}
 }
-.aviso{background:var(--negro);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px}
-.aviso b{color:#ff8a96}
 
-/* ---------- el pizarrón ---------- */
-.marco{
-  margin:22px 12px 0;padding:10px;border-radius:6px;
-  background:linear-gradient(145deg,#cfd2d4,#9ea3a7 45%,#d9dcde 55%,#a4a9ad);
-  box-shadow:0 18px 40px rgba(0,0,0,.18),0 2px 0 rgba(255,255,255,.6) inset;
-  max-width:720px;margin-inline:auto;
-}
-.pizarron{
-  position:relative;overflow:hidden;border-radius:2px;padding:22px 14px 18px;
-  background:var(--pizarron);
-  /* manchas de plumón mal borrado */
-  background-image:
-    radial-gradient(ellipse 120px 40px at 78% 12%,rgba(19,135,106,.06),transparent 70%),
-    radial-gradient(ellipse 160px 30px at 20% 64%,rgba(29,29,31,.05),transparent 70%),
-    radial-gradient(ellipse 90px 26px at 60% 86%,rgba(211,38,58,.05),transparent 70%);
-}
-.titulo{font-family:var(--marca);font-size:clamp(30px,9vw,52px);line-height:1;text-align:center;letter-spacing:.02em;transform:rotate(-1.2deg)}
-.desde{font-family:var(--mano);font-size:19px;text-align:center;color:var(--rojo);margin:6px 0 14px}
-.pista{font-family:var(--mano);font-size:20px;color:var(--rojo);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
-.pista svg{width:34px;height:30px;flex-shrink:0}
+/* ---------- visita ---------- */
+.visita{padding:clamp(80px,12vw,160px) var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:end}
+@media (max-width:760px){.visita{grid-template-columns:1fr}}
+.visita h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(52px,9vw,140px);line-height:.88}
+.visita h2 .serif{text-transform:none;color:var(--rojo)}
+.datos{display:grid;gap:22px}
+.dato{border-top:1px solid rgba(18,15,13,.2);padding-top:14px}
+.dato .etiqueta{opacity:.55;display:block;margin-bottom:6px}
+.dato p{font-size:clamp(18px,2vw,22px);line-height:1.35}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.visita .pill.linea{color:var(--carbon);box-shadow:inset 0 0 0 1px rgba(18,15,13,.4)}
 
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font-family:var(--marca);font-weight:400;font-size:clamp(10px,2.8vw,14px);color:#3d6fb6;padding:4px 0 6px;letter-spacing:.03em}
-th:first-child{width:33%}
-td{padding:1px 0;text-align:center}
-td.carne{font-family:var(--marca);font-size:clamp(15px,4.4vw,22px);line-height:1.05;text-align:right;padding-right:8px;letter-spacing:.01em}
-.precio{position:relative;display:inline-block;padding:6px 4px;font-family:var(--mano);font-size:clamp(22px,6.4vw,30px);color:var(--verde);line-height:1}
-.precio .circulo{position:absolute;inset:-4px -6px;width:calc(100% + 12px);height:calc(100% + 8px);pointer-events:none;overflow:visible}
-.precio .circulo path{fill:none;stroke:var(--rojo);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;opacity:0;transition:stroke-dashoffset .5s ease,opacity .1s}
-.precio.on .circulo path{stroke-dashoffset:0;opacity:1}
-.vacio{color:#c7c7c0;font-family:var(--mano);font-size:22px}
-tr.toca{cursor:pointer;-webkit-tap-highlight-color:transparent}
-tr.toca:active td,tr.toca:hover td{background:rgba(19,135,106,.07)}
-tr.toca:focus-visible{outline:2px dashed var(--rojo)}
-.nom{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-td.carne .mas{display:grid;flex-shrink:0;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rojo);color:#fff;font:700 16px var(--texto);vertical-align:2px}
-.otros{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:22px}
-.otros h3{display:flex;align-items:center;gap:6px;font-family:var(--marca);font-weight:400;color:var(--rojo);font-size:19px;line-height:1.05;margin-bottom:4px}
-.otros h3 .mas{display:grid;flex-shrink:0;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rojo);color:#fff;font:700 15px var(--texto);vertical-align:2px}
-.grupo{cursor:pointer;padding:6px;border-radius:6px;-webkit-tap-highlight-color:transparent}
-.grupo:hover,.grupo:active{background:rgba(19,135,106,.07)}
-.fila{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.fila span:first-child{font-family:var(--marca);font-size:15px}
-.fila .precio{font-size:25px}
-.nota{margin-top:20px;font-family:var(--marca);font-size:14.5px;line-height:1.35;text-align:center}
-.nota b{color:var(--rojo);font-weight:400}
-.fecha{font-family:var(--mano);font-size:15px;text-align:center;color:#8a8a84;margin-top:8px}
+/* ---------- pie ---------- */
+footer{padding:clamp(60px,8vw,100px) 0 0;overflow:hidden}
+footer .fila{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 var(--pad) 30px;font-size:13px;opacity:.65}
+footer .fila p{max-width:52ch}
+footer .enorme{font-family:var(--display);text-transform:uppercase;font-size:21.5vw;line-height:.78;white-space:nowrap;text-align:center;letter-spacing:-.01em;color:var(--crema);margin-bottom:-.06em}
 
-/* bandeja con los plumones */
-.bandeja{height:16px;margin:0 6px;border-radius:0 0 6px 6px;background:linear-gradient(#b7bcc0,#8d9296);position:relative;max-width:700px;margin-inline:auto}
-.plumon{position:absolute;top:-7px;height:11px;width:74px;border-radius:3px 6px 6px 3px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.plumon::before{content:"";position:absolute;right:-12px;top:1px;width:14px;height:9px;border-radius:0 5px 5px 0;background:var(--c)}
-.plumon::after{content:"";position:absolute;left:8px;top:3px;width:30px;height:5px;border-radius:2px;background:var(--c);opacity:.85}
+/* ---------- barra de la orden ---------- */
+.orden-barra{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:14px;background:var(--crema);color:var(--carbon);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45);width:min(440px,calc(100% - 24px))}
+.orden-barra.ver{transform:translate(-50%,0)}
+.orden-barra .t{flex:1;line-height:1.2;cursor:pointer}
+.orden-barra .t b{display:block;font-family:var(--display);font-weight:400;font-size:20px;text-transform:uppercase}
+.orden-barra .t small{font-size:13px;opacity:.65}
 
-/* ---------- debajo del pizarrón ---------- */
-section{max-width:720px;margin:34px auto 0;padding:0 16px}
-.hoja{background:#fff;border-radius:4px;padding:22px 20px;box-shadow:0 10px 28px rgba(0,0,0,.08)}
-.hoja h2{font-family:var(--marca);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px}
-.hoja p{font-size:17px;line-height:1.55}
-.hoja .rojo{color:var(--rojo)}
-.datos{display:grid;gap:10px;margin-top:14px;font-size:16.5px}
-.datos div{display:flex;gap:10px}
-.datos b{font-family:var(--marca);font-weight:400;color:var(--verde);min-width:78px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;font:700 16px var(--texto);padding:14px 22px;min-height:50px;cursor:pointer;text-decoration:none}
-.btn.rojo{background:var(--rojo);color:#fff}
-.btn.borde{background:#fff;color:var(--negro);box-shadow:inset 0 0 0 2px var(--negro)}
-.hoja .btn{margin-top:16px;width:100%}
-.estrellas{font-family:var(--mano);font-size:22px;margin-top:10px}
-.estrellas b{color:#e0a100}
-blockquote{margin-top:12px;font-family:var(--mano);font-size:22px;line-height:1.3;color:#333}
-blockquote cite{display:block;font-family:var(--texto);font-size:13px;font-style:normal;color:#888;margin-top:6px}
-.pie{max-width:560px;margin:30px auto 0;padding:0 20px;text-align:center;font-size:13px;color:#6b6b66;line-height:1.5}
-.pie a{color:inherit}
-
-/* ---------- la cuenta ---------- */
-.cuenta{
-  position:fixed;left:10px;right:10px;bottom:10px;z-index:30;max-width:700px;margin:0 auto;
-  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;
-  background:var(--pizarron);border:3px solid #a9aeb2;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.22);
-  transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
-}
-.cuenta.ver{transform:none}
-.cuenta .tot{flex:1;min-width:0}
-.cuenta .tot b{font-family:var(--marca);font-weight:400;font-size:22px;display:block;line-height:1.1}
-.cuenta .tot b span{color:var(--verde)}
-.cuenta .tot small{font-family:var(--mano);font-size:16px;color:#666;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cuenta .btn{padding:12px 16px;min-height:46px;font-size:15px;flex-shrink:0}
-
-/* ---------- vista previa de WhatsApp ---------- */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
-.modal.ver{display:flex}
-.wa{width:100%;max-width:480px;background:#ECE5DD;border-radius:22px 22px 0 0;overflow:hidden;animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+/* ---------- hojas ---------- */
+.capa{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.capa.ver{display:flex}
+.hoja{width:100%;max-width:520px;background:var(--crema);color:var(--carbon);border-radius:24px 24px 0 0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:sube .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes sube{from{transform:translateY(100%)}}
-.wa-top{background:#075E54;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
-.wa-top .av{width:38px;height:38px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-family:var(--marca)}
-.wa-top small{display:block;opacity:.8;font-size:12.5px}
-.wa-chat{padding:18px 14px 8px}
-.burbuja{margin-left:auto;max-width:88%;background:#DCF8C6;border-radius:12px 0 12px 12px;padding:10px 12px 20px;font-size:15.5px;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-.burbuja time{position:absolute;right:10px;bottom:4px;font-size:11px;opacity:.55}
-.wa .nota-wa{font-size:13px;text-align:center;opacity:.7;padding:6px 18px 0}
-.wa .acc{padding:14px 18px 22px;display:flex;gap:10px}
-.wa .acc .btn{flex:1}
-.sheet{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px 24px;animation:sube .3s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto}
-.sheet h3{font-family:var(--marca);font-weight:400;font-size:28px;line-height:1.05}
-.sheet .sub{color:#666;margin:4px 0 10px;font-size:16px}
-.op{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
-.op b{display:block;font-size:18px}
-.op small{color:var(--verde);font-family:var(--mano);font-size:22px}
-.paso{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.paso button{width:46px;height:46px;border-radius:50%;border:0;font:700 24px var(--texto);cursor:pointer;background:#eee;color:var(--negro)}
-.paso button.suma{background:var(--rojo);color:#fff}
-.paso button:disabled{opacity:.35;cursor:default}
-.paso span{min-width:30px;text-align:center;font-weight:700;font-size:20px}
-.sheet .btn{width:100%;margin-top:16px}
-.sheet .btn:disabled{opacity:.4}
-.sheet .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:var(--marca);font-size:24px}
-.sheet .total span{color:var(--verde)}
-.sheet .vacia{color:#777;padding:18px 0;text-align:center}
-.link{border:0;background:none;font:600 16px var(--texto);color:var(--negro);text-decoration:underline;cursor:pointer;width:100%;padding:14px 0 0}
-.cuenta .tot{cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:760px){.capa{align-items:center}.hoja{border-radius:20px}}
+.hoja .etiqueta{color:var(--rojo)}
+.hoja h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:44px;line-height:.95;margin:6px 0 4px}
+.hoja .sub{font-family:var(--serif);font-style:italic;font-size:22px;opacity:.75;margin-bottom:10px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(18,15,13,.12)}
+.op b{display:block;font-weight:600;font-size:17px}
+.op small{font-family:var(--serif);font-style:italic;font-size:20px;opacity:.8}
+.paso{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.paso button{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:22px;background:rgba(18,15,13,.08)}
+.paso button.suma{background:var(--carbon);color:var(--crema)}
+.paso button:disabled{opacity:.3;cursor:default}
+.paso span{min-width:26px;text-align:center;font-weight:600;font-size:18px}
+.hoja .pill{width:100%;justify-content:center;margin-top:18px;min-height:54px;font-size:16px}
+.hoja .pill:disabled{opacity:.35}
+.hoja .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-family:var(--display);font-size:26px;text-transform:uppercase}
+.hoja .vacia{padding:22px 0;text-align:center;opacity:.6}
+.enlace{display:block;width:100%;border:0;background:none;cursor:pointer;text-decoration:underline;padding:14px 0 0;font-size:15px}
+.wa{background:#e9e1d6;border-radius:16px;padding:16px 12px;margin-top:12px}
+.wa .burbuja{margin-left:auto;max-width:92%;background:#d9fdd3;color:#111;border-radius:12px 0 12px 12px;padding:10px 12px 20px;font-size:15px;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);line-height:1.45}
+.wa time{position:absolute;right:10px;bottom:4px;font-size:11px;opacity:.55}
+.hoja .nota{font-size:13px;opacity:.6;text-align:center;margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
 <div class="aviso">Muestra hecha por <b>Vonoa Web</b> · No es la página oficial de Tripitas Don Ramón</div>
 
-<div class="marco">
-  <div class="pizarron">
-    <h1 class="titulo">TRIPITAS DON RAMÓN</h1>
-    <p class="desde">desde 1970 · Chiapas 1538, Mezquitán</p>
-    <p class="pista">
-      <svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 4c9 1 18 6 22 18M25 22l-7-3M25 22l2-8" fill="none" stroke="#d3263a" stroke-width="2.4" stroke-linecap="round"/></svg>
-      Toque lo que se le antoje
-    </p>
-    <table aria-label="Precios de Tripitas Don Ramón">
-      <thead><tr><th></th><th>GRANDE</th><th>MEDIANA</th><th>CHICA</th><th>TACOS</th></tr></thead>
-      <tbody id="tabla"></tbody>
-    </table>
+<header id="cabeza">
+  <a class="marca" href="#">Don Ramón<i>.</i></a>
+  <nav>
+    <a class="ir" href="#carta">La carta</a>
+    <a class="ir" href="#visita">Cómo llegar</a>
+    <button class="pill rojo" id="btn-orden" type="button">Pedir <span class="n" id="n-orden">0</span></button>
+  </nav>
+</header>
 
-    <div class="otros" id="otros"></div>
-
-    <p class="nota"><b>NOTA:</b> EN LA COMBINACIÓN DE CARNES PUEDE VARIAR EL PRECIO</p>
-    <p class="fecha">Precios tomados del pizarrón del local (foto de sep. 2025). Pueden haber cambiado.</p>
+<main>
+<section class="portada" aria-label="Portada">
+  <div class="foto"><img src="fotos/noche.jpg" alt="Orden de tacos servida de noche" id="foto-portada"></div>
+  <div class="in">
+    <p class="etiqueta">Taquería · San Miguel de Mezquitán, Guadalajara</p>
+    <h1 class="gigante" aria-label="Tripitas"><span class="l"><span>Tripitas</span></span></h1>
+    <p class="desde">doraditas <em>desde</em> 1970</p>
   </div>
-</div>
-<div class="bandeja" aria-hidden="true">
-  <i class="plumon" style="left:14%;--c:#1d1d1f"></i>
-  <i class="plumon" style="left:42%;--c:#13876a"></i>
-  <i class="plumon" style="left:70%;--c:#d3263a"></i>
-</div>
-
-<section>
-  <div class="hoja">
-    <h2>Casi 8,000 opiniones <span class="rojo">y siempre hay fila.</span></h2>
-    <p>Desde 1970 en Mezquitán. Tripita doradita o blanda, molleja, lengua, labio y más. Ahora puede dejar su orden lista antes de llegar.</p>
-    <p class="estrellas"><b>★ 4.5</b> · 7,968 opiniones en Google</p>
-    <blockquote>“Deliciosas tripitas en salsa roja y ni hablar de la molleja doradita exquisita”<cite>Opinión en Google Maps</cite></blockquote>
+  <div class="base">
+    <div><b>★ 4.5</b> · 7,968 opiniones<span class="lg"> en Google</span></div>
+    <div>Chiapas 1538, Mezquitán</div>
+    <div>Abre por la noche</div>
   </div>
 </section>
 
-<section>
-  <div class="hoja">
-    <h2>Cómo llegar</h2>
-    <div class="datos">
-      <div><b>Dónde</b><span>Chiapas 1538, San Miguel de Mezquitán, 44260 Guadalajara, Jal.</span></div>
-      <div><b>Cuándo</b><span>Por la tarde-noche (según Google Maps, desde las 6 p.m.)</span></div>
+<div class="cinta" aria-hidden="true">
+  <div class="rueda">
+    <span>Tripita doradita</span><span>En caldillo</span><span>Molleja</span><span>Lengua</span><span>Labio</span><span>Cabeza</span><span>Adobada</span>
+    <span>Tripita doradita</span><span>En caldillo</span><span>Molleja</span><span>Lengua</span><span>Labio</span><span>Cabeza</span><span>Adobada</span>
+  </div>
+</div>
+
+<div class="claro-sec">
+  <section class="manifiesto">
+    <p class="etiqueta">Desde 1970</p>
+    <p class="grande" id="manifiesto">En Mezquitán la tripa se pide de dos maneras: <em>doradita</em>, hasta que truene, o <em>blandita</em>, en caldillo de jitomate. Lo demás es hacer fila.</p>
+  </section>
+
+  <section class="debate">
+    <h2>¿Doradita <span class="serif">o</span> blanda?</h2>
+    <div class="dos">
+      <button class="carta-foto" type="button" data-plato="0">
+        <img src="fotos/comal.jpg" alt="" loading="lazy">
+        <span class="num">01</span>
+        <h3>Doradita</h3>
+        <p>Crujiente, de las que truenan. La puede pedir en taco o en orden.</p>
+        <span class="pie-c"><span>Taco</span><b>$25</b></span>
+      </button>
+      <button class="carta-foto" type="button" data-plato="1">
+        <img src="fotos/molcajete.jpg" alt="" loading="lazy">
+        <span class="num">02</span>
+        <h3>Blanda</h3>
+        <p>Suavecita, bañada en caldillo de jitomate. Para comerla con calma.</p>
+        <span class="pie-c"><span>Orden chica</span><b>$70</b></span>
+      </button>
     </div>
-    <a class="btn rojo" href="https://www.google.com/maps/search/Tripitas+Don+Ram%C3%B3n+Chiapas+1538+Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a>
-  </div>
-</section>
-
-<p class="pie">Página de muestra hecha por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa Web</a> a partir del pizarrón del local, para enseñar cómo podría verse la página de Tripitas Don Ramón. Datos públicos de Google Maps. Ningún pedido de esta muestra se envía.</p>
-
-<div class="cuenta" id="cuenta" aria-live="polite">
-  <div class="tot"><b>Mi orden: <span id="total">$0</span></b><small id="resumen"></small></div>
-  <button class="btn rojo" id="ver">Ver mi orden</button>
+  </section>
 </div>
 
-<div class="modal" id="m-elige" role="dialog" aria-modal="true" aria-labelledby="e-titulo">
-  <div class="sheet">
+<section class="carta" id="carta">
+  <div class="carta-top">
+    <h2>La <span class="serif">carta</span></h2>
+    <p>Los precios del pizarrón del local. Toque cualquier platillo para armar su orden.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="lista" id="lista" role="tabpanel"></div>
+  <p class="nota-carta">Precios tomados del pizarrón del local (foto de septiembre de 2025); pueden haber cambiado. En la combinación de carnes puede variar el precio.</p>
+</section>
+
+<div class="claro-sec">
+  <div class="cifras">
+    <div class="cifra"><b data-cuenta="1970" data-sin-coma>1970</b><span>El año en que empezó</span></div>
+    <div class="cifra"><b data-cuenta="7968">7,968</b><span>Opiniones en Google Maps</span></div>
+    <div class="cifra"><b data-cuenta="4.5" data-decimal>4.5</b><span>Estrellas de calificación</span></div>
+  </div>
+</div>
+
+<section class="galeria">
+  <figure class="g1" data-vel="-8"><img src="fotos/lumbre.jpg" alt="" loading="lazy"></figure>
+  <figure class="g2" data-vel="6"><img src="fotos/orden.jpg" alt="" loading="lazy"></figure>
+  <blockquote class="frase">“Deliciosas tripitas en salsa roja y ni hablar de la molleja doradita exquisita.”<small>Opinión en Google Maps</small></blockquote>
+  <figure class="g3" data-vel="-4"><img src="fotos/taqueria.jpg" alt="" loading="lazy"><figcaption>Fotos ilustrativas</figcaption></figure>
+</section>
+
+<div class="claro-sec">
+  <section class="visita" id="visita">
+    <h2>Aquí lo <span class="serif">esperamos</span></h2>
+    <div class="datos">
+      <div class="dato"><span class="etiqueta">Dirección</span><p>Chiapas 1538, San Miguel de Mezquitán, 44260 Guadalajara, Jal.</p></div>
+      <div class="dato"><span class="etiqueta">Horario</span><p>Por la tarde-noche. Según Google Maps, desde las 6 p.m.</p></div>
+      <div class="acciones">
+        <a class="pill rojo" href="https://www.google.com/maps/search/Tripitas+Don+Ram%C3%B3n+Chiapas+1538+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <button class="pill linea" type="button" id="btn-orden-2">Pedir para recoger</button>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="fila">
+    <p>Página de muestra hecha por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa Web</a> para enseñar cómo podría verse la página de Tripitas Don Ramón. Datos públicos de Google Maps; precios del pizarrón del local. Fotos ilustrativas de Pexels. Ningún pedido de esta muestra se envía.</p>
+    <p>Guadalajara, Jalisco</p>
+  </div>
+  <div class="enorme" aria-hidden="true">Don Ramón</div>
+</footer>
+
+<div class="orden-barra" id="barra" aria-live="polite">
+  <div class="t" id="barra-t"><b id="barra-total">$0</b><small id="barra-n">0 cosas en su orden</small></div>
+  <button class="pill rojo" type="button" id="barra-ver">Ver mi orden</button>
+</div>
+
+<div class="capa" id="c-elige" role="dialog" aria-modal="true" aria-labelledby="e-titulo">
+  <div class="hoja">
+    <span class="etiqueta">Agregar a su orden</span>
     <h3 id="e-titulo"></h3>
     <p class="sub" id="e-sub"></p>
     <div id="e-ops"></div>
-    <button class="btn rojo" id="e-listo">Listo</button>
+    <button class="pill rojo" type="button" id="e-listo">Listo</button>
   </div>
 </div>
 
-<div class="modal" id="m-orden" role="dialog" aria-modal="true" aria-label="Mi orden">
-  <div class="sheet">
-    <h3>Mi orden</h3>
-    <p class="sub">Revise antes de mandarla. Aquí puede cambiar las cantidades.</p>
+<div class="capa" id="c-orden" role="dialog" aria-modal="true" aria-labelledby="o-titulo">
+  <div class="hoja">
+    <span class="etiqueta">Para recoger</span>
+    <h3 id="o-titulo">Mi orden</h3>
+    <p class="sub">Revise y ajuste antes de mandarla.</p>
     <div id="o-lineas"></div>
-    <div class="total">Total aprox. <span id="o-total">$0</span></div>
-    <button class="btn rojo" id="enviar">Mandar por WhatsApp</button>
-    <button class="link" id="seguir">Seguir pidiendo</button>
+    <div class="total"><span>Total aprox.</span><span id="o-total">$0</span></div>
+    <button class="pill rojo" type="button" id="o-mandar">Mandar por WhatsApp</button>
+    <button class="enlace" type="button" id="o-seguir">Seguir viendo la carta</button>
   </div>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vista previa del mensaje">
-  <div class="wa">
-    <div class="wa-top"><div class="av">R</div><div><b>Tripitas Don Ramón</b><small>en línea</small></div></div>
-    <div class="wa-chat"><div class="burbuja" id="burbuja"></div></div>
-    <p class="nota-wa">Así le llegaría la orden al local por WhatsApp. En esta muestra no se envía nada.</p>
-    <div class="acc"><button class="btn borde" id="cerrar">Volver</button><button class="btn rojo" id="ok">Listo</button></div>
+<div class="capa" id="c-wa" role="dialog" aria-modal="true" aria-labelledby="w-titulo">
+  <div class="hoja">
+    <span class="etiqueta">Vista previa</span>
+    <h3 id="w-titulo">Así le llega</h3>
+    <div class="wa"><div class="burbuja" id="burbuja"></div></div>
+    <p class="nota">En la página real, este mensaje se abre en WhatsApp con el número del local. En esta muestra no se envía nada.</p>
+    <button class="pill rojo" type="button" id="w-listo">Entendido</button>
+    <button class="enlace" type="button" id="w-volver">Volver a mi orden</button>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-// Pizarrón del local (foto de sep. 2025). null = casilla vacía en el pizarrón.
+/* ===== Datos: pizarrón del local (foto de sep. 2025) ===== */
+const TAM = ['Taco', 'Orden chica', 'Orden mediana', 'Orden grande'];
+// [nombre, grande, mediana, chica, taco]; null = casilla vacía en el pizarrón
 const CARNES = [
-  ['TRIPITA DORADA', 100, 75, 55, 25],
-  ['TRIPITA BLANDA', 105, 85, 70, null],
-  ['MOLLEJA', 105, 85, 70, 26],
-  ['LENGUA', 150, 130, 90, 25],
-  ['LABIO', 105, 85, 75, 17],
-  ['BISTEC', 105, 85, 75, 17],
-  ['CARNAZA', 105, 85, 75, 17],
-  ['CABEZA', 100, 80, 70, 16],
-  ['ADOBADA', 100, 80, 70, 16],
-  ['CHORIZO', 100, 80, 70, 16],
+  ['Tripita dorada', 100, 75, 55, 25], ['Tripita blanda', 105, 85, 70, null], ['Molleja', 105, 85, 70, 26],
+  ['Lengua', 150, 130, 90, 25], ['Labio', 105, 85, 75, 17], ['Bistec', 105, 85, 75, 17],
+  ['Carnaza', 105, 85, 75, 17], ['Cabeza', 100, 80, 70, 16], ['Adobada', 100, 80, 70, 16], ['Chorizo', 100, 80, 70, 16],
 ];
-const TAM = ['Orden grande', 'Orden mediana', 'Orden chica', 'Taco'];
-const OTROS = [
-  ['AGUA FRESCA', [['GRANDE', 40], ['MEDIANA', 30], ['CHICA', 25]]],
-  ['POSTRES', [['JERICALLA', 30], ['FLAN', 30], ['ARROZ C/LECHE', 25]]],
-  ['REFRESCO', [['355 ML', 25]]],
-  ['AGUA NATURAL', [['CHICA', 25], ['GRANDE', 30]]],
-  ['FRIJOL EXTRA', [['PORCIÓN', 8]]],
+const SECCIONES = [
+  {tab: 'Tripa y carnes', platos: CARNES.map(([n, g, m, c, t]) => ({
+     nombre: n, opciones: [[TAM[0], t], [TAM[1], c], [TAM[2], m], [TAM[3], g]].filter(o => o[1] !== null)}))},
+  {tab: 'Para tomar', platos: [
+     {nombre: 'Agua fresca', opciones: [['Chica', 25], ['Mediana', 30], ['Grande', 40]]},
+     {nombre: 'Refresco', opciones: [['355 ml', 25]]},
+     {nombre: 'Agua natural', opciones: [['Chica', 25], ['Grande', 30]]}]},
+  {tab: 'Postres y extras', platos: [
+     {nombre: 'Jericalla', opciones: [['Pieza', 30]]},
+     {nombre: 'Flan', opciones: [['Pieza', 30]]},
+     {nombre: 'Arroz con leche', opciones: [['Vaso', 25]]},
+     {nombre: 'Frijol extra', opciones: [['Porción', 8]]}]},
 ];
+
+/* ===== Orden ===== */
 const $ = id => document.getElementById(id);
-const cap = t => t.charAt(0) + t.slice(1).toLowerCase();
+const orden = new Map(); // "seccion|plato|opcion" -> cantidad
+const plato = (s, p) => SECCIONES[s].platos[p];
+const clave = (s, p, o) => `${s}|${p}|${o}`;
+const info = k => { const [s, p, o] = k.split('|').map(Number); const pl = plato(s, p); const [tam, precio] = pl.opciones[o]; return {nombre: pl.nombre, tam, precio}; };
+const nombreLargo = ({nombre, tam}) => /^(Taco|Orden)/.test(tam) ? `${tam} de ${nombre.toLowerCase()}` : `${nombre} ${tam.toLowerCase()}`;
+function cuentas(){ let total = 0, cosas = 0; orden.forEach((n, k) => { total += info(k).precio * n; cosas += n; }); return {total, cosas}; }
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// COSAS: todo lo que se puede pedir. orden: id -> cantidad.
-const COSAS = {}, orden = {};
-function circulo(){
-  const j = () => (Math.random()*4-2).toFixed(1);
-  return `<svg class="circulo" viewBox="0 0 60 44" preserveAspectRatio="none" aria-hidden="true"><path d="M${8+ +j()} ${24+ +j()}C${6+ +j()} ${9+ +j()} ${50+ +j()} ${4+ +j()} ${54+ +j()} ${20+ +j()}S${16+ +j()} ${44+ +j()} ${9+ +j()} ${26+ +j()}s${14+ +j()} -${18+ +j()} ${40+ +j()} -${16+ +j()}"/></svg>`;
-}
-function numero(id, nombre, corto, precio){
-  const sp = document.createElement('span'); sp.className = 'precio';
-  sp.innerHTML = `${precio}${circulo()}`;
-  COSAS[id] = {nombre, corto, precio, el: sp};
-  return sp;
-}
-function tocable(el, etiqueta, accion){
-  el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', etiqueta);
-  el.onclick = accion;
-  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accion(); } };
-}
-
-CARNES.forEach(([carne, ...precios], r) => {
-  const tr = document.createElement('tr'); tr.className = 'toca';
-  tr.style.transform = `rotate(${((r*37)%7-3)/10}deg)`;
-  tr.innerHTML = `<td class="carne"><div class="nom"><span class="mas" aria-hidden="true">+</span><span>${carne}</span></div></td>`;
-  const ids = [];
-  precios.forEach((p, c) => {
-    const td = document.createElement('td');
-    if (p === null) td.innerHTML = '<span class="vacio" aria-hidden="true">–</span>';
-    else {
-      const id = `c${r}-${c}`; ids.push(id);
-      td.appendChild(numero(id, `${TAM[c]} de ${carne.toLowerCase()}`, TAM[c], p));
-    }
-    tr.appendChild(td);
+/* ===== Carta con pestañas ===== */
+let seccion = 0;
+function pintarTabs(){
+  $('tabs').innerHTML = '';
+  SECCIONES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s.tab;
+    b.setAttribute('aria-selected', i === seccion);
+    b.onclick = () => { seccion = i; pintarTabs(); pintarLista(true); };
+    $('tabs').appendChild(b);
   });
-  // en la hoja va primero el taco y al final la orden grande
-  tocable(tr, `Pedir ${cap(carne)}`, () => elegir(cap(carne), '¿Cuánto le servimos?', ids.slice().reverse()));
-  $('tabla').appendChild(tr);
-});
-OTROS.forEach(([titulo, filas], g) => {
-  const div = document.createElement('div'); div.className = 'grupo';
-  div.innerHTML = `<h3><span class="mas" aria-hidden="true">+</span>${titulo}</h3>`;
-  const ids = [];
-  filas.forEach(([n, p], i) => {
-    const f = document.createElement('div'); f.className = 'fila';
-    f.innerHTML = `<span>${n}</span>`;
-    const id = `o${g}-${i}`; ids.push(id);
-    const nombre = titulo === 'POSTRES' ? cap(n).replace('c/', 'con ') :
-                   titulo === 'FRIJOL EXTRA' ? 'Frijol extra' : `${cap(titulo)} ${n.toLowerCase()}`;
-    const corto = titulo === 'POSTRES' ? nombre : titulo === 'FRIJOL EXTRA' ? 'Porción' : cap(n);
-    f.appendChild(numero(id, nombre, corto, p));
-    div.appendChild(f);
+}
+function cuantosDe(s, p){ let n = 0; plato(s, p).opciones.forEach((_, o) => n += orden.get(clave(s, p, o)) || 0); return n; }
+function pintarLista(animar){
+  const box = $('lista'); box.innerHTML = '';
+  SECCIONES[seccion].platos.forEach((pl, p) => {
+    const n = cuantosDe(seccion, p);
+    const row = document.createElement('div');
+    row.className = 'plato' + (n ? ' lleva' : ''); row.tabIndex = 0; row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', `Agregar ${pl.nombre}`);
+    row.innerHTML = `<span class="idx">${String(p + 1).padStart(2, '0')}</span>
+      <div><h3>${pl.nombre}</h3><div class="precios">${pl.opciones.map(([t, pr]) => `<span>${t} <b>$${pr}</b></span>`).join('')}</div></div>
+      <span class="mas" aria-hidden="true">${n ? n : '+'}</span>`;
+    const abrirPlato = () => elegir(seccion, p);
+    row.onclick = abrirPlato;
+    row.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirPlato(); } };
+    box.appendChild(row);
   });
-  tocable(div, `Pedir ${cap(titulo)}`, () => elegir(cap(titulo), '¿Cuántos?', ids));
-  $('otros').appendChild(div);
-});
+  if (animar && window.gsap && !reducido) gsap.from('#lista .plato', {y: 24, opacity: 0, duration: .6, stagger: .04, ease: 'power3.out'});
+}
 
-// ---- elegir, revisar y mandar ----
-function contador(id){
+/* ===== Hojas ===== */
+function contador(k){
   const w = document.createElement('div'); w.className = 'paso';
   w.innerHTML = `<button type="button">−</button><span></span><button type="button" class="suma">+</button>`;
-  const [menos, num, mas] = w.children;
-  const pinta = () => { const n = orden[id] || 0; num.textContent = n; menos.disabled = !n; };
-  menos.setAttribute('aria-label', `Quitar uno: ${COSAS[id].nombre}`);
-  mas.setAttribute('aria-label', `Agregar uno: ${COSAS[id].nombre}`);
-  mas.onclick = () => { orden[id] = (orden[id] || 0) + 1; pinta(); pintar(); };
-  menos.onclick = () => { orden[id] = Math.max(0, (orden[id] || 0) - 1); pinta(); pintar(); };
-  pinta();
-  return w;
+  const [menos, num, mas] = w.children; const nom = nombreLargo(info(k));
+  menos.setAttribute('aria-label', `Quitar uno: ${nom}`); mas.setAttribute('aria-label', `Agregar uno: ${nom}`);
+  const pinta = () => { const n = orden.get(k) || 0; num.textContent = n; menos.disabled = !n; };
+  const set = n => { n ? orden.set(k, n) : orden.delete(k); pinta(); actualizar(); };
+  mas.onclick = () => set((orden.get(k) || 0) + 1);
+  menos.onclick = () => set(Math.max(0, (orden.get(k) || 0) - 1));
+  pinta(); return w;
 }
-function renglon(id, largo){
-  const c = COSAS[id];
-  const row = document.createElement('div'); row.className = 'op';
-  row.innerHTML = `<div><b>${largo ? c.nombre : c.corto}</b><small>$${c.precio}${largo ? ' c/u' : ''}</small></div>`;
-  row.appendChild(contador(id));
-  return row;
+function renglon(k, largo){
+  const i = info(k);
+  const r = document.createElement('div'); r.className = 'op';
+  r.innerHTML = `<div><b>${largo ? nombreLargo(i) : i.tam}</b><small>$${i.precio}${largo ? ' c/u' : ''}</small></div>`;
+  r.appendChild(contador(k)); return r;
 }
-function elegir(titulo, sub, ids){
-  $('e-titulo').textContent = titulo.toUpperCase();
-  $('e-sub').textContent = sub;
+function elegir(s, p){
+  const pl = plato(s, p);
+  $('e-titulo').textContent = pl.nombre;
+  $('e-sub').textContent = pl.opciones.length > 1 ? '¿Cuánto le servimos?' : '¿Cuántos?';
   $('e-ops').innerHTML = '';
-  ids.forEach(id => $('e-ops').appendChild(renglon(id, false)));
-  abrir('m-elige');
+  pl.opciones.forEach((_, o) => $('e-ops').appendChild(renglon(clave(s, p, o), false)));
+  abrir('c-elige');
 }
 function verOrden(){
   const box = $('o-lineas'); box.innerHTML = '';
-  const ids = Object.keys(orden).filter(id => orden[id] > 0);
-  if (!ids.length) box.innerHTML = '<p class="vacia">Todavía no hay nada en su orden.</p>';
-  ids.forEach(id => box.appendChild(renglon(id, true)));
-  abrir('m-orden');
+  if (!orden.size) box.innerHTML = '<p class="vacia">Todavía no hay nada en su orden. Toque un platillo de la carta.</p>';
+  [...orden.keys()].forEach(k => box.appendChild(renglon(k, true)));
+  abrir('c-orden');
 }
-function cuentas(){
-  let total = 0, cosas = 0;
-  for (const id in orden) { total += COSAS[id].precio * orden[id]; cosas += orden[id]; }
-  return {total, cosas};
-}
-function pintar(){
-  const {total, cosas} = cuentas();
-  for (const id in COSAS) COSAS[id].el.classList.toggle('on', (orden[id] || 0) > 0);
-  $('cuenta').classList.toggle('ver', cosas > 0);
-  $('total').textContent = `$${total}`;
-  $('resumen').textContent = `${cosas} ${cosas === 1 ? 'cosa' : 'cosas'}`;
-  $('o-total').textContent = `$${total}`;
-  $('enviar').disabled = !cosas;
-}
-function abrir(id){ cerrar(); $(id).classList.add('ver'); }
-function cerrar(){ document.querySelectorAll('.modal.ver').forEach(m => m.classList.remove('ver')); }
-
-$('e-listo').onclick = cerrar;
-$('seguir').onclick = cerrar;
-$('ver').onclick = verOrden;
-$('cuenta').querySelector('.tot').onclick = verOrden;
-$('enviar').onclick = () => {
+function mandar(){
   const {total} = cuentas();
-  const lineas = Object.keys(orden).filter(id => orden[id] > 0)
-    .map(id => `• ${orden[id]} × ${COSAS[id].nombre} ($${COSAS[id].precio * orden[id]})`);
+  const lineas = [...orden].map(([k, n]) => { const i = info(k); return `• ${n} × ${nombreLargo(i)} ($${i.precio * n})`; });
   const hora = new Date().toLocaleTimeString('es-MX', {hour: 'numeric', minute: '2-digit'});
   $('burbuja').innerHTML = `¡Buenas noches! Quiero una orden para recoger:\n\n${lineas.join('\n')}\n\nTotal aprox.: $${total}\nPaso en 20 minutos.\n\nNombre: (su nombre)<time>${hora}</time>`;
-  abrir('modal');
-};
-$('cerrar').onclick = verOrden;
-$('ok').onclick = cerrar;
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) cerrar(); }));
+  abrir('c-wa');
+}
+let lenis = null;
+function abrir(id){ cerrar(); $(id).classList.add('ver'); lenis && lenis.stop(); document.body.style.overflow = 'hidden'; }
+function cerrar(){ document.querySelectorAll('.capa.ver').forEach(c => c.classList.remove('ver')); lenis && lenis.start(); document.body.style.overflow = ''; }
+function actualizar(){
+  const {total, cosas} = cuentas();
+  $('barra').classList.toggle('ver', cosas > 0);
+  $('barra-total').textContent = `$${total}`;
+  $('barra-n').textContent = `${cosas} ${cosas === 1 ? 'cosa' : 'cosas'} en su orden`;
+  $('o-total').textContent = `$${total}`;
+  $('o-mandar').disabled = !cosas;
+  $('n-orden').textContent = cosas; $('n-orden').classList.toggle('si', cosas > 0);
+  pintarLista(false);
+}
+const irACarta = () => lenis ? lenis.scrollTo('#carta', {offset: -70}) : $('carta').scrollIntoView({behavior: 'smooth'});
+
+$('e-listo').onclick = cerrar;
+$('o-seguir').onclick = () => { cerrar(); irACarta(); };
+$('o-mandar').onclick = mandar;
+$('w-listo').onclick = cerrar;
+$('w-volver').onclick = verOrden;
+$('barra-ver').onclick = verOrden;
+$('barra-t').onclick = verOrden;
+const pedir = () => cuentas().cosas ? verOrden() : irACarta();
+$('btn-orden').onclick = pedir; $('btn-orden-2').onclick = pedir;
+document.querySelectorAll('[data-plato]').forEach(b => b.onclick = () => elegir(0, +b.dataset.plato));
+document.querySelectorAll('.capa').forEach(c => c.addEventListener('click', e => { if (e.target === c) cerrar(); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-pintar();
+
+pintarTabs(); pintarLista(false); actualizar();
+
+/* encabezado sólido al bajar */
+const cabeza = $('cabeza');
+addEventListener('scroll', () => cabeza.classList.toggle('solido', scrollY > innerHeight * .7), {passive: true});
+
+/* ===== Movimiento: solo si cargó GSAP y la persona no pidió menos movimiento ===== */
+if (window.gsap && window.ScrollTrigger && !reducido){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){
+    lenis = new Lenis({lerp: .1});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  // portada: la foto se acerca, las letras suben
+  gsap.from('#foto-portada', {scale: 1.18, duration: 2.4, ease: 'power3.out'});
+  gsap.from('.gigante .l span', {yPercent: 105, duration: 1.2, ease: 'power4.out', delay: .2});
+  gsap.from('.portada .desde, .portada .etiqueta, .base > div', {y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', delay: .6});
+  gsap.to('.portada .foto', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true}});
+
+  // manifiesto: se va encendiendo palabra por palabra
+  const m = $('manifiesto');
+  m.innerHTML = m.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, '<span class="w">$1</span>');
+  gsap.fromTo('#manifiesto .w', {opacity: .14}, {opacity: 1, stagger: .05, ease: 'none',
+    scrollTrigger: {trigger: m, start: 'top 80%', end: 'bottom 45%', scrub: true}});
+
+  // títulos grandes
+  gsap.utils.toArray('.debate h2, .carta-top h2, .visita h2').forEach(h => gsap.from(h, {y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: h, start: 'top 85%'}}));
+  // tarjetas del debate con su foto en paralaje
+  gsap.utils.toArray('.carta-foto').forEach((c, i) => {
+    gsap.from(c, {y: 80, opacity: 0, duration: 1.1, delay: i * .1, ease: 'power3.out', scrollTrigger: {trigger: c, start: 'top 88%'}});
+    gsap.to(c.querySelector('img'), {yPercent: -8, ease: 'none', scrollTrigger: {trigger: c, start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+  gsap.from('#lista .plato', {y: 30, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: {trigger: '#lista', start: 'top 85%'}});
+  // cifras que cuentan
+  gsap.utils.toArray('[data-cuenta]').forEach(el => {
+    const fin = parseFloat(el.dataset.cuenta), dec = 'decimal' in el.dataset, sinComa = 'sinComa' in el.dataset, o = {v: dec ? 0 : (sinComa ? 1900 : 0)};
+    gsap.to(o, {v: fin, duration: 1.8, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 85%'},
+      onUpdate: () => el.textContent = dec ? o.v.toFixed(1) : (sinComa ? Math.round(o.v) : Math.round(o.v).toLocaleString('en-US'))});
+  });
+  // galería: cada foto a su propio ritmo
+  gsap.utils.toArray('.galeria [data-vel]').forEach(f => {
+    gsap.from(f, {clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power4.out', scrollTrigger: {trigger: f, start: 'top 85%'}});
+    gsap.to(f, {y: () => +f.dataset.vel * 12, ease: 'none', scrollTrigger: {trigger: '.galeria', start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+  gsap.from('.galeria .frase', {y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.galeria .frase', start: 'top 85%'}});
+  // el nombre gigante del pie entra al final
+  gsap.from('footer .enorme', {yPercent: 40, opacity: 0, duration: 1.4, ease: 'power4.out', scrollTrigger: {trigger: 'footer', start: 'top 80%'}});
+}
 </script>
 </body>
 </html>
