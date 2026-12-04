@@ -52,23 +52,24 @@ th{font-family:var(--marca);font-weight:400;font-size:clamp(10px,2.8vw,14px);col
 th:first-child{width:33%}
 td{padding:1px 0;text-align:center}
 td.carne{font-family:var(--marca);font-size:clamp(15px,4.4vw,22px);line-height:1.05;text-align:right;padding-right:8px;letter-spacing:.01em}
-.precio{
-  position:relative;border:0;background:none;cursor:pointer;width:100%;min-height:42px;
-  font-family:var(--mano);font-size:clamp(22px,6.4vw,30px);color:var(--verde);line-height:1;
-  -webkit-tap-highlight-color:transparent;
-}
-.precio:focus-visible{outline:2px dashed var(--rojo);outline-offset:-2px}
-.precio .circulo{position:absolute;inset:-2px 0;width:100%;height:calc(100% + 4px);pointer-events:none;overflow:visible}
+.precio{position:relative;display:inline-block;padding:6px 4px;font-family:var(--mano);font-size:clamp(22px,6.4vw,30px);color:var(--verde);line-height:1}
+.precio .circulo{position:absolute;inset:-4px -6px;width:calc(100% + 12px);height:calc(100% + 8px);pointer-events:none;overflow:visible}
 .precio .circulo path{fill:none;stroke:var(--rojo);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;opacity:0;transition:stroke-dashoffset .5s ease,opacity .1s}
 .precio.on .circulo path{stroke-dashoffset:0;opacity:1}
-.palitos{position:absolute;right:-1px;top:-3px;font-family:var(--mano);font-size:16px;color:var(--rojo);letter-spacing:-1px;line-height:1}
 .vacio{color:#c7c7c0;font-family:var(--mano);font-size:22px}
-
+tr.toca{cursor:pointer;-webkit-tap-highlight-color:transparent}
+tr.toca:active td,tr.toca:hover td{background:rgba(19,135,106,.07)}
+tr.toca:focus-visible{outline:2px dashed var(--rojo)}
+.nom{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+td.carne .mas{display:grid;flex-shrink:0;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rojo);color:#fff;font:700 16px var(--texto);vertical-align:2px}
 .otros{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:22px}
-.otros h3{font-family:var(--marca);font-weight:400;color:var(--rojo);font-size:20px;margin-bottom:4px}
+.otros h3{display:flex;align-items:center;gap:6px;font-family:var(--marca);font-weight:400;color:var(--rojo);font-size:19px;line-height:1.05;margin-bottom:4px}
+.otros h3 .mas{display:grid;flex-shrink:0;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rojo);color:#fff;font:700 15px var(--texto);vertical-align:2px}
+.grupo{cursor:pointer;padding:6px;border-radius:6px;-webkit-tap-highlight-color:transparent}
+.grupo:hover,.grupo:active{background:rgba(19,135,106,.07)}
 .fila{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.fila span{font-family:var(--marca);font-size:15px}
-.fila .precio{width:auto;min-width:54px;min-height:38px;font-size:25px}
+.fila span:first-child{font-family:var(--marca);font-size:15px}
+.fila .precio{font-size:25px}
 .nota{margin-top:20px;font-family:var(--marca);font-size:14.5px;line-height:1.35;text-align:center}
 .nota b{color:var(--rojo);font-weight:400}
 .fecha{font-family:var(--mano);font-size:15px;text-align:center;color:#8a8a84;margin-top:8px}
@@ -112,9 +113,6 @@ blockquote cite{display:block;font-family:var(--texto);font-size:13px;font-style
 .cuenta .tot b span{color:var(--verde)}
 .cuenta .tot small{font-family:var(--mano);font-size:16px;color:#666;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cuenta .btn{padding:12px 16px;min-height:46px;font-size:15px;flex-shrink:0}
-.borrar{border:0;background:none;font:inherit;color:var(--rojo);text-decoration:underline;cursor:pointer;padding:4px 0}
-.cuenta .tot small{display:flex;gap:4px;white-space:nowrap}
-#resumen{overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- vista previa de WhatsApp ---------- */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
@@ -130,6 +128,24 @@ blockquote cite{display:block;font-family:var(--texto);font-size:13px;font-style
 .wa .nota-wa{font-size:13px;text-align:center;opacity:.7;padding:6px 18px 0}
 .wa .acc{padding:14px 18px 22px;display:flex;gap:10px}
 .wa .acc .btn{flex:1}
+.sheet{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px 24px;animation:sube .3s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto}
+.sheet h3{font-family:var(--marca);font-weight:400;font-size:28px;line-height:1.05}
+.sheet .sub{color:#666;margin:4px 0 10px;font-size:16px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.op b{display:block;font-size:18px}
+.op small{color:var(--verde);font-family:var(--mano);font-size:22px}
+.paso{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.paso button{width:46px;height:46px;border-radius:50%;border:0;font:700 24px var(--texto);cursor:pointer;background:#eee;color:var(--negro)}
+.paso button.suma{background:var(--rojo);color:#fff}
+.paso button:disabled{opacity:.35;cursor:default}
+.paso span{min-width:30px;text-align:center;font-weight:700;font-size:20px}
+.sheet .btn{width:100%;margin-top:16px}
+.sheet .btn:disabled{opacity:.4}
+.sheet .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:var(--marca);font-size:24px}
+.sheet .total span{color:var(--verde)}
+.sheet .vacia{color:#777;padding:18px 0;text-align:center}
+.link{border:0;background:none;font:600 16px var(--texto);color:var(--negro);text-decoration:underline;cursor:pointer;width:100%;padding:14px 0 0}
+.cuenta .tot{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -142,7 +158,7 @@ blockquote cite{display:block;font-family:var(--texto);font-size:13px;font-style
     <p class="desde">desde 1970 · Chiapas 1538, Mezquitán</p>
     <p class="pista">
       <svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 4c9 1 18 6 22 18M25 22l-7-3M25 22l2-8" fill="none" stroke="#d3263a" stroke-width="2.4" stroke-linecap="round"/></svg>
-      Toque un precio para pedirlo
+      Toque lo que se le antoje
     </p>
     <table aria-label="Precios de Tripitas Don Ramón">
       <thead><tr><th></th><th>GRANDE</th><th>MEDIANA</th><th>CHICA</th><th>TACOS</th></tr></thead>
@@ -184,8 +200,28 @@ blockquote cite{display:block;font-family:var(--texto);font-size:13px;font-style
 <p class="pie">Página de muestra hecha por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa Web</a> a partir del pizarrón del local, para enseñar cómo podría verse la página de Tripitas Don Ramón. Datos públicos de Google Maps. Ningún pedido de esta muestra se envía.</p>
 
 <div class="cuenta" id="cuenta" aria-live="polite">
-  <div class="tot"><b>Cuenta: <span id="total">$0</span></b><small><span id="resumen"></span> · <button class="borrar" id="borrar">borrar</button></small></div>
-  <button class="btn rojo" id="enviar">Mandar por WhatsApp</button>
+  <div class="tot"><b>Mi orden: <span id="total">$0</span></b><small id="resumen"></small></div>
+  <button class="btn rojo" id="ver">Ver mi orden</button>
+</div>
+
+<div class="modal" id="m-elige" role="dialog" aria-modal="true" aria-labelledby="e-titulo">
+  <div class="sheet">
+    <h3 id="e-titulo"></h3>
+    <p class="sub" id="e-sub"></p>
+    <div id="e-ops"></div>
+    <button class="btn rojo" id="e-listo">Listo</button>
+  </div>
+</div>
+
+<div class="modal" id="m-orden" role="dialog" aria-modal="true" aria-label="Mi orden">
+  <div class="sheet">
+    <h3>Mi orden</h3>
+    <p class="sub">Revise antes de mandarla. Aquí puede cambiar las cantidades.</p>
+    <div id="o-lineas"></div>
+    <div class="total">Total aprox. <span id="o-total">$0</span></div>
+    <button class="btn rojo" id="enviar">Mandar por WhatsApp</button>
+    <button class="link" id="seguir">Seguir pidiendo</button>
+  </div>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vista previa del mensaje">
@@ -211,82 +247,139 @@ const CARNES = [
   ['ADOBADA', 100, 80, 70, 16],
   ['CHORIZO', 100, 80, 70, 16],
 ];
-const TAM = ['orden grande', 'orden mediana', 'orden chica', 'taco'];
+const TAM = ['Orden grande', 'Orden mediana', 'Orden chica', 'Taco'];
 const OTROS = [
   ['AGUA FRESCA', [['GRANDE', 40], ['MEDIANA', 30], ['CHICA', 25]]],
   ['POSTRES', [['JERICALLA', 30], ['FLAN', 30], ['ARROZ C/LECHE', 25]]],
   ['REFRESCO', [['355 ML', 25]]],
   ['AGUA NATURAL', [['CHICA', 25], ['GRANDE', 30]]],
-  ['FRIJOL EXTRA', [['', 8]]],
+  ['FRIJOL EXTRA', [['PORCIÓN', 8]]],
 ];
-
-const pedido = new Map(); // clave -> {nombre, precio, n, boton}
 const $ = id => document.getElementById(id);
-// Círculo de plumón, distinto en cada casilla para que se vea hecho a mano
+const cap = t => t.charAt(0) + t.slice(1).toLowerCase();
+
+// COSAS: todo lo que se puede pedir. orden: id -> cantidad.
+const COSAS = {}, orden = {};
 function circulo(){
   const j = () => (Math.random()*4-2).toFixed(1);
   return `<svg class="circulo" viewBox="0 0 60 44" preserveAspectRatio="none" aria-hidden="true"><path d="M${8+ +j()} ${24+ +j()}C${6+ +j()} ${9+ +j()} ${50+ +j()} ${4+ +j()} ${54+ +j()} ${20+ +j()}S${16+ +j()} ${44+ +j()} ${9+ +j()} ${26+ +j()}s${14+ +j()} -${18+ +j()} ${40+ +j()} -${16+ +j()}"/></svg>`;
 }
-function palitos(n){ return n<=1 ? '' : (n<=5 ? '|'.repeat(n) : `${n}`); }
-function boton(clave, nombre, precio){
-  const b = document.createElement('button');
-  b.className = 'precio'; b.type = 'button';
-  b.setAttribute('aria-label', `Agregar ${nombre}, ${precio} pesos`);
-  b.innerHTML = `${precio}${circulo()}<span class="palitos"></span>`;
-  b.onclick = () => {
-    const it = pedido.get(clave) || {nombre, precio, n:0, b};
-    it.n++; pedido.set(clave, it);
-    b.classList.add('on'); b.querySelector('.palitos').textContent = palitos(it.n);
-    pintar();
-  };
-  return b;
+function numero(id, nombre, corto, precio){
+  const sp = document.createElement('span'); sp.className = 'precio';
+  sp.innerHTML = `${precio}${circulo()}`;
+  COSAS[id] = {nombre, corto, precio, el: sp};
+  return sp;
 }
+function tocable(el, etiqueta, accion){
+  el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', etiqueta);
+  el.onclick = accion;
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accion(); } };
+}
+
 CARNES.forEach(([carne, ...precios], r) => {
-  const tr = document.createElement('tr');
+  const tr = document.createElement('tr'); tr.className = 'toca';
   tr.style.transform = `rotate(${((r*37)%7-3)/10}deg)`;
-  const td0 = document.createElement('td'); td0.className='carne'; td0.textContent = carne; tr.appendChild(td0);
+  tr.innerHTML = `<td class="carne"><div class="nom"><span class="mas" aria-hidden="true">+</span><span>${carne}</span></div></td>`;
+  const ids = [];
   precios.forEach((p, c) => {
     const td = document.createElement('td');
     if (p === null) td.innerHTML = '<span class="vacio" aria-hidden="true">–</span>';
-    else td.appendChild(boton(`c${r}-${c}`, `${TAM[c]} de ${carne.toLowerCase()}`, p));
+    else {
+      const id = `c${r}-${c}`; ids.push(id);
+      td.appendChild(numero(id, `${TAM[c]} de ${carne.toLowerCase()}`, TAM[c], p));
+    }
     tr.appendChild(td);
   });
+  // en la hoja va primero el taco y al final la orden grande
+  tocable(tr, `Pedir ${cap(carne)}`, () => elegir(cap(carne), '¿Cuánto le servimos?', ids.slice().reverse()));
   $('tabla').appendChild(tr);
 });
 OTROS.forEach(([titulo, filas], g) => {
-  const div = document.createElement('div');
-  div.innerHTML = `<h3>${titulo}</h3>`;
+  const div = document.createElement('div'); div.className = 'grupo';
+  div.innerHTML = `<h3><span class="mas" aria-hidden="true">+</span>${titulo}</h3>`;
+  const ids = [];
   filas.forEach(([n, p], i) => {
-    const f = document.createElement('div'); f.className='fila';
+    const f = document.createElement('div'); f.className = 'fila';
     f.innerHTML = `<span>${n}</span>`;
-    const nombre = titulo === 'POSTRES' ? n.toLowerCase().replace('c/','con ') :
-                   titulo === 'FRIJOL EXTRA' ? 'frijol extra' : `${titulo.toLowerCase()} ${n.toLowerCase()}`;
-    f.appendChild(boton(`o${g}-${i}`, nombre, p));
+    const id = `o${g}-${i}`; ids.push(id);
+    const nombre = titulo === 'POSTRES' ? cap(n).replace('c/', 'con ') :
+                   titulo === 'FRIJOL EXTRA' ? 'Frijol extra' : `${cap(titulo)} ${n.toLowerCase()}`;
+    const corto = titulo === 'POSTRES' ? nombre : titulo === 'FRIJOL EXTRA' ? 'Porción' : cap(n);
+    f.appendChild(numero(id, nombre, corto, p));
     div.appendChild(f);
   });
+  tocable(div, `Pedir ${cap(titulo)}`, () => elegir(cap(titulo), '¿Cuántos?', ids));
   $('otros').appendChild(div);
 });
 
-function pintar(){
+// ---- elegir, revisar y mandar ----
+function contador(id){
+  const w = document.createElement('div'); w.className = 'paso';
+  w.innerHTML = `<button type="button">−</button><span></span><button type="button" class="suma">+</button>`;
+  const [menos, num, mas] = w.children;
+  const pinta = () => { const n = orden[id] || 0; num.textContent = n; menos.disabled = !n; };
+  menos.setAttribute('aria-label', `Quitar uno: ${COSAS[id].nombre}`);
+  mas.setAttribute('aria-label', `Agregar uno: ${COSAS[id].nombre}`);
+  mas.onclick = () => { orden[id] = (orden[id] || 0) + 1; pinta(); pintar(); };
+  menos.onclick = () => { orden[id] = Math.max(0, (orden[id] || 0) - 1); pinta(); pintar(); };
+  pinta();
+  return w;
+}
+function renglon(id, largo){
+  const c = COSAS[id];
+  const row = document.createElement('div'); row.className = 'op';
+  row.innerHTML = `<div><b>${largo ? c.nombre : c.corto}</b><small>$${c.precio}${largo ? ' c/u' : ''}</small></div>`;
+  row.appendChild(contador(id));
+  return row;
+}
+function elegir(titulo, sub, ids){
+  $('e-titulo').textContent = titulo.toUpperCase();
+  $('e-sub').textContent = sub;
+  $('e-ops').innerHTML = '';
+  ids.forEach(id => $('e-ops').appendChild(renglon(id, false)));
+  abrir('m-elige');
+}
+function verOrden(){
+  const box = $('o-lineas'); box.innerHTML = '';
+  const ids = Object.keys(orden).filter(id => orden[id] > 0);
+  if (!ids.length) box.innerHTML = '<p class="vacia">Todavía no hay nada en su orden.</p>';
+  ids.forEach(id => box.appendChild(renglon(id, true)));
+  abrir('m-orden');
+}
+function cuentas(){
   let total = 0, cosas = 0;
-  pedido.forEach(it => { total += it.precio*it.n; cosas += it.n; });
+  for (const id in orden) { total += COSAS[id].precio * orden[id]; cosas += orden[id]; }
+  return {total, cosas};
+}
+function pintar(){
+  const {total, cosas} = cuentas();
+  for (const id in COSAS) COSAS[id].el.classList.toggle('on', (orden[id] || 0) > 0);
   $('cuenta').classList.toggle('ver', cosas > 0);
   $('total').textContent = `$${total}`;
-  $('resumen').textContent = `${cosas} ${cosas===1?'cosa':'cosas'} en la orden`;
+  $('resumen').textContent = `${cosas} ${cosas === 1 ? 'cosa' : 'cosas'}`;
+  $('o-total').textContent = `$${total}`;
+  $('enviar').disabled = !cosas;
 }
-$('borrar').onclick = () => {
-  pedido.forEach(it => { it.b.classList.remove('on'); it.b.querySelector('.palitos').textContent=''; });
-  pedido.clear(); pintar();
-};
+function abrir(id){ cerrar(); $(id).classList.add('ver'); }
+function cerrar(){ document.querySelectorAll('.modal.ver').forEach(m => m.classList.remove('ver')); }
+
+$('e-listo').onclick = cerrar;
+$('seguir').onclick = cerrar;
+$('ver').onclick = verOrden;
+$('cuenta').querySelector('.tot').onclick = verOrden;
 $('enviar').onclick = () => {
-  let total = 0;
-  const lineas = [...pedido.values()].map(it => { total += it.precio*it.n; return `• ${it.n} × ${it.nombre} ($${it.precio*it.n})`; });
-  const hora = new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+  const {total} = cuentas();
+  const lineas = Object.keys(orden).filter(id => orden[id] > 0)
+    .map(id => `• ${orden[id]} × ${COSAS[id].nombre} ($${COSAS[id].precio * orden[id]})`);
+  const hora = new Date().toLocaleTimeString('es-MX', {hour: 'numeric', minute: '2-digit'});
   $('burbuja').innerHTML = `¡Buenas noches! Quiero una orden para recoger:\n\n${lineas.join('\n')}\n\nTotal aprox.: $${total}\nPaso en 20 minutos.\n\nNombre: (su nombre)<time>${hora}</time>`;
-  $('modal').classList.add('ver');
+  abrir('modal');
 };
-$('cerrar').onclick = $('ok').onclick = () => $('modal').classList.remove('ver');
-$('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('ver'); };
+$('cerrar').onclick = verOrden;
+$('ok').onclick = cerrar;
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) cerrar(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+pintar();
 </script>
 </body>
 </html>
